@@ -11,3 +11,4 @@ fisher
 
 # lazygit
 .config/lazygit/state.yml
+.config/lazygit/state.yml.lock
