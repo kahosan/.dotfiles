@@ -85,6 +85,10 @@ local mappings = {
   },
   snacks_terminal = {
     ['n|<C-t>'] = map_cr('lua Snacks.terminal()'):with_noremap():with_silent():with_desc 'terminal: Toggle terminal',
+    ['t|<C-t>'] = map_cmd('<Cmd>lua Snacks.terminal()<CR>')
+      :with_noremap()
+      :with_silent()
+      :with_desc 'terminal: Toggle terminal',
   },
   grug_far = {
     ['n|<leader>S'] = map_cr("lua require('grug-far').open({transient=true})")

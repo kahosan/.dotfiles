@@ -7,7 +7,7 @@ set fish_color_error brred
 
 # vscode shell integrated
 if status is-interactive
-    if type -q starship
+    if type -q starship && not set -q NVIM
         starship init fish | source
     end
 
