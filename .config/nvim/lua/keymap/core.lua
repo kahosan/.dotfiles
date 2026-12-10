@@ -4,6 +4,8 @@ local map_cu = bind.map_cu
 local map_cmd = bind.map_cmd
 local map_callback = bind.map_callback
 
+local mc_ns = vim.api.nvim_create_namespace 'nvim.multicursor'
+
 local builtins = {
   -- Suckless
   ['n|n'] = map_cmd('nzzzv'):with_noremap():with_desc 'editn: Next search result',
@@ -29,6 +31,17 @@ local builtins = {
     :with_noremap()
     :with_silent()
     :with_desc 'editn: Delete mark',
+  ['n|<Esc>'] = map_callback(function()
+      local marks = vim.api.nvim_buf_get_extmarks(0, mc_ns, 0, -1, { limit = 1 })
+      if #marks > 0 then
+        vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+      else
+        vim.cmd 'nohlsearch'
+      end
+    end)
+    :with_silent()
+    :with_noremap()
+    :with_desc 'editn: Clear multicursors',
 
   -- Insert mode
   ['i|<C-c>'] = map_cmd('<Esc>'):with_noremap():with_desc 'remap esc',
